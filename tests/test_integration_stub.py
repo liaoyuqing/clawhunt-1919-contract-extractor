@@ -8,6 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from integration import stub_router
 from integration.stub_router import API_VERSION, build_response
 
 
@@ -50,8 +51,19 @@ def test_needs_review_on_conflict():
     assert build_response(payload)["needs_review"] is True
 
 
-def test_router_is_optional():
-    """没有 FastAPI 时 router 为 None，不影响抽取器本体。"""
+def test_route_contract_is_text_only():
+    """路由契约是纯文本，本模块不 import 任何 Web 框架。"""
     from integration import stub_router
 
-    assert stub_router.router is None or stub_router.router is not None
+    assert stub_router.ROUTE_CONTRACT["method"] == "POST"
+    assert stub_router.ROUTE_CONTRACT["path"].endswith("/contract/extract-basic")
+    assert not hasattr(stub_router, "router")
+    source = pathlib.Path(stub_router.__file__).read_text(encoding="utf-8")
+    imports = [line.strip() for line in source.splitlines() if line.strip().startswith(("import ", "from "))]
+    third_party = [line for line in imports if not line.split()[1].startswith(("__future__", "sys", "pathlib", "typing", "extractor", "."))]
+    assert third_party == [], third_party
+
+
+def test_handle_matches_build_response():
+    payload = {"structure": "合同编号：HANDLE-2026-01  签订日期：2026 年 3 月 1 日"}
+    assert stub_router.handle(payload) == stub_router.build_response(payload)

@@ -29,7 +29,7 @@ AC1｜F06 sign_date｜2026-03-01｜2026-03-01｜fixtures/cases.json
 AC1｜F06 service_start｜2026-03-05｜2026-03-05｜fixtures/cases.json
 AC1｜F06 service_end｜2028-03-04｜2028-03-04｜fixtures/cases.json
 AC3｜F06 end_date_derived｜False｜False｜tests/test_ac3_derived_end.py
-AC1｜F07 contract_no｜CRM.2026.088｜CRM.2026.088｜fixtures/cases.json
+AC1｜F07 contract_no｜CRM-2026-088｜CRM-2026-088｜fixtures/cases.json
 AC1｜F07 sign_date｜2026-08-03｜2026-08-03｜fixtures/cases.json
 AC1｜F07 service_start｜2026-08-15｜2026-08-15｜fixtures/cases.json
 AC1｜F07 service_end｜2027-08-14｜2027-08-14｜fixtures/cases.json

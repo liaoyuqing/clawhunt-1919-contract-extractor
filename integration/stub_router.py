@@ -1,14 +1,11 @@
-"""对接点：把规则抽取器挂进文档自动化服务的 FastAPI 路由（接口桩）。
+"""对接点：把规则抽取器接进文档自动化服务（接口桩）。
 
-本单只交付抽取器本身，路由是**接口桩**，用于说明集成方式：
+本单只交付抽取器本身，**不交付 Web 框架**，因此这里给出的是纯函数契约：
 
 * 上游（本合同解析工单）产出结构化文本，形状为 ``{"pages": [...]}``；
-* 本模块把结果转成统一响应体 ``{"fields": {...}, "meta": {...}}``，
-  作为文档自动化结果的 ``extract`` 段落返回；
-* 下游（置信度计算、人工核对台）只读 ``fields`` 与 ``meta``，不感知规则细节。
-
-FastAPI 不是本仓库的测试依赖，因此导入失败时本模块退化为纯函数，
-不会影响 ``pytest`` 与规则本身的可用性。
+* ``build_response(payload)`` 把它转成统一响应体 ``fields`` + ``meta`` + ``needs_review``；
+* ``ROUTE_CONTRACT`` 用文本描述路由（方法 / 路径 / 请求体 / 响应体），
+  接入方按它自己注册，本模块不 import 任何第三方 Web 包。
 """
 from __future__ import annotations
 
@@ -44,15 +41,17 @@ def build_response(payload: Dict[str, Any], limit: int = 3) -> Dict[str, Any]:
     }
 
 
-try:  # pragma: no cover - 取决于环境是否装了 FastAPI
-    from fastapi import APIRouter, Body
+# 路由只作为**文本契约**给出，本模块不 import 任何 Web 框架：
+# 一旦这里 import 任何 Web 框架，仓库就多出一个「装了才生效」的隐藏依赖，
+# 与「运行期零第三方依赖」的承诺冲突。接入方按下述契约自行注册路由。
+ROUTE_CONTRACT = {
+    "method": "POST",
+    "path": "/internal/doc-automation/contract/extract-basic",
+    "request_body": {"structure": "<任意结构化合同文本，见 normalize.py>"},
+    "response_body": "{api_version, fields, meta, needs_review}",
+}
 
-    router = APIRouter(prefix="/internal/doc-automation", tags=["doc-automation"])
 
-    @router.post("/contract/extract-basic")
-    def extract_basic(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
-        """POST 一份结构化合同文本，返回四字段候选列表。"""
-        return build_response(payload)
-
-except Exception:  # pragma: no cover
-    router = None
+def handle(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Web 层唯一需要调用的函数：入参是请求体，出参就是响应体。"""
+    return build_response(payload)

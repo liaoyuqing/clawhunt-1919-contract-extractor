@@ -19,6 +19,7 @@ from .normalize import Structure
 STRONG_LABELS = (
     "签订日期", "签署日期", "签约日期", "签定日期",
     "签订时间", "签署时间", "签订于", "签署于",
+    "Date of Signing", "Signing Date", "Date of Execution", "Execution Date",
 )
 WEAK_LABELS = ("日期", "Date")
 PHRASE_RES = (
@@ -28,20 +29,36 @@ PHRASE_RES = (
 )
 
 
+LABEL_GAP_MAX = 10   # 标签与日期之间最多隔这么多个字符（「签订日期：」+ 少量空白）
+GAP_STOP_CHARS = "。；;，,\n"   # 中间出现断句标点，说明标签管不到这个日期
+
+
+def _pick(head: str, labels: Tuple[str, ...]) -> Optional[Tuple[int, str]]:
+    """在 head 里找**紧邻**日期的标签：标签之后到日期之间只允许少量分隔符。
+
+    不做距离限制会出现「签订日期：2026 年 3 月 1 日  服务期：为期 12 个月，自 2027 年 3 月 1 日起」
+    里第二个月份日期也被算成签约日期的情况。
+    """
+    best: Optional[Tuple[int, str]] = None
+    for label in labels:
+        index = head.rfind(label)
+        if index < 0:
+            continue
+        gap = head[index + len(label):]
+        if len(gap) > LABEL_GAP_MAX or any(char in gap for char in GAP_STOP_CHARS):
+            continue
+        if best is None or index > best[0]:
+            best = (index, label)
+    return best
+
+
 def _label_before(line: str, offset: int) -> Optional[str]:
     """返回该日期之前最近的标签词；没有标签返回 None。"""
     head = line[:offset]
-    best: Optional[Tuple[int, str]] = None
-    for label in STRONG_LABELS:
-        index = head.rfind(label)
-        if index >= 0 and (best is None or index > best[0]):
-            best = (index, label)
+    best = _pick(head, STRONG_LABELS)
     if best is not None:
         return best[1]
-    for label in WEAK_LABELS:
-        index = head.rfind(label)
-        if index >= 0 and (best is None or index > best[0]):
-            best = (index, label)
+    best = _pick(head, WEAK_LABELS)
     return best[1] if best is not None else None
 
 

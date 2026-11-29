@@ -305,7 +305,7 @@
               },
               {
                 "type": "text",
-                "text": "合同编号：CRM.2026.088"
+                "text": "合同编号：CRM-2026-088"
               },
               {
                 "type": "text",
@@ -325,7 +325,7 @@
         ]
       },
       "expect": {
-        "contract_no": "CRM.2026.088",
+        "contract_no": "CRM-2026-088",
         "sign_date": "2026-08-03",
         "service_start": "2026-08-15",
         "service_end": "2027-08-14",

@@ -244,8 +244,8 @@
     {
       "ac": "AC1",
       "item": "F07 contract_no",
-      "expect": "CRM.2026.088",
-      "actual": "CRM.2026.088",
+      "expect": "CRM-2026-088",
+      "actual": "CRM-2026-088",
       "evidence": "fixtures/cases.json",
       "pass": true
     },

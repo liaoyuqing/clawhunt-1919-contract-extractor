@@ -17,7 +17,9 @@ from typing import List, Optional, Sequence, Tuple
 from .normalize import Structure
 
 WINDOW = 40
-TOKEN_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-/\.]{5,31}")
+# 需求原文：锚点后 40 字符窗口内匹配 [A-Z0-9\-/]{6,32}，因此只收大写字母、数字与 -/，
+# 小写字母与点号一律不在字符集内（扩展写法由调用方在归一化阶段做大写化，不在抽取器里放水）。
+TOKEN_RE = re.compile(r"[A-Z0-9][A-Z0-9\-/]{5,31}")
 ANCHOR_RE = re.compile(
     r"(合同编号|合同号|合同号码|协议书编号|协议编号|编号|"
     r"Contract\s*No\.?|Agreement\s*No\.?|No\.)",
@@ -61,9 +63,9 @@ def is_date_like(token: str) -> bool:
 
 
 def is_pure_number(token: str) -> bool:
-    """去掉分隔符后全为数字且长度 ≥ 6：视为纯数字长串。"""
+    """去掉 -/ 后全为数字且长度 ≥ 6：视为纯数字长串。"""
     digits = _digits(token)
-    stripped = re.sub(r"[-/.]", "", token)
+    stripped = re.sub(r"[-/]", "", token)
     return bool(token) and stripped.isdigit() and len(digits) >= 6
 
 

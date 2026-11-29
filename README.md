@@ -7,7 +7,7 @@
 
 * 纯 Python 3.11 标准库实现，**运行期零第三方依赖**；
 * 不做模型推断，全部是可读、可审计、可回归的确定性规则；
-* 40 条虚构夹具，209 条 pytest 断言，全部通过（原始输出见 `docs/checks/pytest.log`）。
+* 40 条虚构夹具、213 条 pytest 断言全部通过（原始输出见 `docs/checks/pytest.log`）；另有一份**单文件离线版** `standalone/rule_extract_standalone.py`，不装 pytest 也能跑出 `PASS 24 checks, FAIL 0`。
 
 数据全部虚构：文中的企业名、编号、电话均为编造，不含任何真实个人信息或客户名称。
 
@@ -20,7 +20,7 @@
 | 运行期依赖 | **无**。只要 Python 3.11 及以上（实测 3.11.9），标准库 `re` / `datetime` / `calendar` / `dataclasses` 即可 |
 | 测试依赖 | 只有 `pytest`（`requirements.txt` 里钉 8.3.4），不依赖任何网络、数据库或外部账号 |
 | 数据库 / 凭证 | 不需要。抽取器是纯函数，不读环境变量、不连 PostgreSQL / Redis、不写文件 |
-| 可选 | 装了 FastAPI 时 `integration/stub_router.py` 会导出一个路由对象；没装则自动退化为纯函数，不影响任何测试 |
+| 离线单文件版 | `standalone/rule_extract_standalone.py`：单文件、不 import 仓库内任何模块、不装任何包即可跑（`python standalone/rule_extract_standalone.py` 打印 `PASS 24 checks, FAIL 0`） |
 
 ```bash
 # 1) 装测试依赖（只有 pytest）
@@ -36,7 +36,7 @@ python -m pytest -q
 ........................................................................ [ 34%]
 ........................................................................ [ 68%]
 .................................................................        [100%]
-209 passed in 7.16s
+213 passed in 5.31s
 ```
 
 Windows 下也可以直接 `pwsh scripts/verify.ps1`；类 Unix 环境 `bash scripts/verify.sh`。
@@ -50,6 +50,17 @@ python scripts/extract_cli.py --text "合同编号：MSP-2026-0001 服务期限�
 ```
 
 输出是 JSON：`contract_no` / `sign_date` / `service_start` / `service_end` 四个候选数组，外加 `meta`。
+
+### 不装 pytest 也能自检
+
+`pytest` 只是测试框架，不是运行时依赖。想确认「抽取器本身能跑」，装不装 pytest 都可以：
+
+```bash
+python scripts/selfcheck.py    # 依次跑 fixtures/sample_doc.json 与两段纯文本，打印四字段最高分候选
+```
+
+真实输出已存档 `docs/checks/selfcheck.log`（含退出码与 Python 版本），第一条夹具的完整 JSON 在 `docs/checks/selfcheck.json`。
+脚本只有标准库依赖，不 import pytest，也不联网。
 
 ---
 
@@ -104,9 +115,9 @@ result = rule_extract_basic(structure, limit=3)
 | 编号 | 规则 | 说明 |
 | --- | --- | --- |
 | R1 | 锚点词 | `合同编号`、`合同号`、`合同号码`、`协议书编号`、`协议编号`、`编号`、`Contract No.`、`Agreement No.`、`No.`；英文大小写不敏感 |
-| R2 | 窗口 | 锚点之后 **40 个字符**内取第一个形如 `[A-Za-z0-9][A-Za-z0-9\-/\.]{5,31}` 的串（长度 6–32） |
-| R3 | 排除纯日期 | `2026-03-01`、`2026/3/1`、`2026.03.01`、`20260301` 一律不算编号 |
-| R4 | 排除纯数字长串 | 去掉 `-` `/` `.` 后全为数字且长度 ≥ 6：手机号、座机、400/800 热线、流水号 |
+| R2 | 窗口 | 锚点之后 **40 个字符**内取第一个形如 `[A-Z0-9][A-Z0-9\-/]{5,31}` 的串（长度 6–32，大写字母 / 数字 / `-` / `/`，与需求原文 `[A-Z0-9\-/]{6,32}` 一致；不含小写字母与点号） |
+| R3 | 排除纯日期 | `2026-03-01`、`2026/3/1`、`2026.03.01`、`20260301` 一律不算编号（字符集已排除点号，点分写法在 R2 阶段就不进入候选） |
+| R4 | 排除纯数字长串 | 去掉 `-` `/` 后全为数字且长度 ≥ 6：手机号、座机、400/800 热线、流水号 |
 | R5 | 排除记录 | 被排除的串不会静默丢弃，写进 `meta.rejected_contract_no`（含 `token`、`reason`、`char_start`、`char_end`、`anchor`），供核对人复核「这里为什么没抽出来」 |
 
 注意 R2 的「第一个」不是「唯一一个」：锚点后先出现手机号时，会跳过它继续找后面的真编号（夹具 F30）。
@@ -125,8 +136,8 @@ result = rule_extract_basic(structure, limit=3)
 
 | 编号 | 规则 |
 | --- | --- |
-| R8 | 优先级：① 签署页（页码最大那页）带 `签订日期/签署日期/签约日期/签定日期/签订时间/签署时间` 标签的日期 ② 全文任意位置带上述强标签的日期（含落款行右对齐的「签约日期 2026 年 5 月 26 日」）③ 首部「本协议于 … 签订」「签订于 …」句式 ④ 弱标签（单独的「日期」「Date」）⑤ 兜底取全文第一个日期 |
-| R9 | 紧跟「起」的日期是服务期起点而非签约日期，会被扣分（`_is_period_start`）；日期后面跟「签订/签署」的算句式命中（`_near_phrase`） |
+| R8 | 优先级：① 签署页（页码最大那页）带 `签订日期/签署日期/签约日期/签定日期/签订时间/签署时间/Date of Signing/Signing Date` 标签的日期 ② 全文任意位置带上述强标签的日期（含落款行右对齐的「签约日期 2026 年 5 月 26 日」）③ 首部「本协议于 … 签订」「签订于 …」句式 ④ 弱标签（单独的「日期」「Date」）⑤ 兜底取全文第一个日期 |
+| R9 | 标签必须**紧邻**日期：标签与日期之间最多 10 个字符（`LABEL_GAP_MAX`），且中间不能出现 `。；;，,` 或换行（`GAP_STOP_CHARS`），否则该标签管不到这个日期——避免「签订日期：2026 年 3 月 1 日 服务期：为期 12 个月，自 2027 年 3 月 1 日起」把服务期起点误判成第二个签约日期；紧跟「起」的日期是服务期起点而非签约日期，也会扣分（`_is_period_start`）；日期后面跟「签订/签署」的算句式命中（`_near_phrase`） |
 
 多条落款（甲乙双方各一个日期）时取分数最高的那条；甲方在前通常先命中，夹具 F21 固定了这个行为。
 
@@ -179,10 +190,12 @@ result = rule_extract_basic(structure, limit=3)
 
 | 文件 | 内容 | 怎么来的 |
 | --- | --- | --- |
-| `docs/checks/pytest.log` | `python -m pytest -v` 的完整原始输出，末行为 `209 passed`，footer 记 `exit_code: 0`、Python 与 pytest 版本、时间 | `python scripts/run_tests.py` 捕获子进程输出写入 |
+| `docs/checks/pytest.log` | `python -m pytest -v` 的完整原始输出，末行为 `213 passed`，footer 记 `exit_code: 0`、Python 与 pytest 版本、时间 | `python scripts/run_tests.py` 捕获子进程输出写入 |
 | `docs/checks/ac-evidence.log` | **199 行**（1 行表头 + 198 条断言），字段固定为 `AC｜检查项｜期望值｜实测值｜证据文件` | `python scripts/make_evidence.py` 真跑 40 条夹具后现算 |
 | `docs/checks/ac-evidence.json` | 同上内容的结构化版本（`ac` / `item` / `expect` / `actual` / `evidence` / `pass`） | 同上 |
 | `docs/checks/fixtures-index.log` | 40 条夹具的编号、说明、四个字段期望值与推算标记一览 | `python scripts/fixtures_index.py` |
+| `docs/checks/selfcheck.log` | **不依赖 pytest** 的端到端自检：3 组输入各自跑 `scripts/extract_cli.py`，逐行列出四字段最高分候选、`end_date_derived`、被拒 token 与退出码 | `python scripts/selfcheck.py` |
+| `docs/checks/selfcheck.json` | 上面第 1 组输入（`fixtures/sample_doc.json`）的完整 JSON 结果 | 同上 |
 
 复现证据（两条命令都会**重写**上面的文件，所以文件不可能是手写编造的）：
 
@@ -190,6 +203,7 @@ result = rule_extract_basic(structure, limit=3)
 python scripts/run_tests.py
 python scripts/make_evidence.py
 python scripts/fixtures_index.py
+python scripts/selfcheck.py
 ```
 
 `make_evidence.py` 的实际输出：`rows=198 pass=198 fail=0`，退出码 0。
@@ -219,7 +233,7 @@ AC4 不只靠「某条夹具碰巧没抽出来」。`tests/test_ac4_negative.py`
 ### 4.5 干净环境复跑
 
 在**新建的空目录 + 全新 venv**里，只把仓库里受版本管理的文件拷进去（不含任何本机缓存、`__pycache__`、`.pytest_cache`），
-只装 `requirements.txt` 里的 pytest，然后跑全量用例，结果与上表一致（209 passed，退出码 0）。
+只装 `requirements.txt` 里的 pytest，然后跑全量用例，结果与上表一致（213 passed，退出码 0）。
 复跑记录见 `docs/checks/clean-run.log`。
 
 ---
@@ -233,7 +247,7 @@ AC4 不只靠「某条夹具碰巧没抽出来」。`tests/test_ac4_negative.py`
 | 上游（合同解析工单） | 产出 `{"pages": [{"page_no": 1, "blocks": [{"type": "text", "text": "..."}]}]}`。只要给出块文本即可，抽取器不关心它是 PDF 文本层还是 OCR 结果 |
 | 本模块 | `build_response(payload)` 返回 `{"api_version", "fields", "meta", "needs_review"}`；`needs_review` 在任一字段 `conflict=true` 时为真 |
 | 下游（置信度计算 / 人工核对台） | 只读 `fields` 与 `meta`，用 `score` 降序、`conflict` 降分；用 `char_start` / `char_end` 在原文档高亮 |
-| 路由 | 装了 FastAPI 时导出 `router`（`POST /internal/doc-automation/contract/extract-basic`），没装时为 `None`，不写成硬依赖 |
+| 路由 | `ROUTE_CONTRACT` 以纯文本给出（`POST /internal/doc-automation/contract/extract-basic`），本仓库**不 import 任何 Web 框架**；接入方按契约自行注册，调用 `handle(payload)` 即可 |
 | 存储 | 本模块不写库。业务表统一字段（`id` / `org_id` / `site_id` / `created_at` / `created_by` / `updated_at` / `deleted_at`）由调用方在落库时补齐 |
 
 依赖其他工单的接口时一律用接口桩先行，本仓库不引用任何外部服务、不发任何网络请求。
@@ -254,9 +268,10 @@ extractor/            规则实现（按规则分模块，互不依赖外部库�
   service_period.py   R10–R14：三种服务期写法与月数推算
 tests/                4 个 AC 测试 + 结构形状测试 + 接口桩冒烟
 fixtures/             cases.json（40 条夹具）、sample_doc.json（示例输入）
-integration/          对接点接口桩（FastAPI 可选）
-scripts/              verify.sh / verify.ps1 / run_tests.py / make_evidence.py / fixtures_index.py / extract_cli.py
-docs/checks/          pytest.log、ac-evidence.log、ac-evidence.json、fixtures-index.log、clean-run.log
+integration/          对接点接口桩（纯函数 + 文本路由契约，无第三方 import）
+standalone/           rule_extract_standalone.py（单文件离线版，只用标准库）
+scripts/              verify.sh / verify.ps1 / run_tests.py / make_evidence.py / fixtures_index.py / extract_cli.py / selfcheck.py
+docs/checks/          pytest.log、ac-evidence.log、ac-evidence.json、fixtures-index.log、clean-run.log、selfcheck.log、selfcheck.json
 ```
 
 ---

@@ -1,0 +1,72 @@
+{
+  "contract_no": [
+    {
+      "value": "MSP-2026-0001",
+      "score": 0.947,
+      "char_start": 18,
+      "char_end": 31,
+      "anchor": "合同编号",
+      "page_no": 1,
+      "conflict": false
+    }
+  ],
+  "sign_date": [
+    {
+      "value": "2026-02-20",
+      "score": 0.93,
+      "char_start": 134,
+      "char_end": 144,
+      "style": "cn_ymd",
+      "label": "签订日期",
+      "page_no": 3,
+      "conflict": false
+    },
+    {
+      "value": "2026-03-01",
+      "score": 0.45,
+      "char_start": 96,
+      "char_end": 110,
+      "style": "cn_ymd",
+      "label": null,
+      "page_no": 2,
+      "conflict": false
+    }
+  ],
+  "service_start": [
+    {
+      "value": "2026-03-01",
+      "score": 0.8187,
+      "char_start": 96,
+      "char_end": 110,
+      "style": "cn_ymd",
+      "page_no": 2,
+      "mode": "duration",
+      "conflict": false
+    }
+  ],
+  "service_end": [
+    {
+      "value": "2027-02-28",
+      "score": 0.7987,
+      "char_start": 85,
+      "char_end": 93,
+      "end_date_derived": true,
+      "derivation": {
+        "rule": "end = start + N months - 1 day",
+        "months": 12,
+        "start": "2026-03-01",
+        "duration_text": "为期 12 个月"
+      },
+      "paired_start": "2026-03-01",
+      "mode": "duration",
+      "conflict": false
+    }
+  ],
+  "meta": {
+    "chars": 144,
+    "blocks": 8,
+    "pages": 3,
+    "rejected_contract_no": [],
+    "rule_version": "R1-R14"
+  }
+}

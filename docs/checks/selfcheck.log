@@ -1,0 +1,19 @@
+$ python scripts/extract_cli.py fixtures/sample_doc.json
+  contract_no=MSP-2026-0001  sign_date=2026-02-20  service_start=2026-03-01  service_end=2027-02-28  end_date_derived=true
+  exit_code: 0
+
+$ python scripts/extract_cli.py --text 合同编号：MSP-2026-0001  签订日期：贰零贰陆年贰月贰拾日  服务期：为期 12 个月，自 2026 年 3 月 1 日起
+  contract_no=MSP-2026-0001  sign_date=2026-02-20  service_start=2026-03-01  service_end=2027-02-28  end_date_derived=true
+  exit_code: 0
+
+$ python scripts/extract_cli.py --text 合同编号：13900139000  签订日期：2026-03-01  服务期：自 2026-03-01 起至 2027-02-28 止
+  contract_no=<empty>  sign_date=2026-03-01  service_start=2026-03-01  service_end=2027-02-28  rejected=13900139000,2026-03-01
+  exit_code: 0
+
+  full JSON of case 1 is in docs/checks/selfcheck.json
+--------
+command: python scripts/selfcheck.py  (在仓库根目录执行，不需要 pytest)
+python: 3.11.9
+platform: Windows 10
+exit_code: 0
+finished_at: 2026-11-29 13:33:03 +0800

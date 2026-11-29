@@ -55,7 +55,7 @@ def test_pure_numbers_are_rejected(token):
 
 @pytest.mark.parametrize(
     "token",
-    ["MSP-2026-0001", "SA-2026-7781", "RES/2026/0042", "OPP2026ABCD8888", "CRM.2026.088", "DASH/2026/9"],
+    ["MSP-2026-0001", "SA-2026-7781", "RES/2026/0042", "OPP2026ABCD8888", "CRM-2026-088", "DASH/2026/9"],
 )
 def test_real_contract_numbers_survive(token):
     assert classify(token) is None
