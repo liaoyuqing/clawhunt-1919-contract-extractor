@@ -196,6 +196,8 @@ result = rule_extract_basic(structure, limit=3)
 | `docs/checks/fixtures-index.log` | 40 条夹具的编号、说明、四个字段期望值与推算标记一览 | `python scripts/fixtures_index.py` |
 | `docs/checks/selfcheck.log` | **不依赖 pytest** 的端到端自检：3 组输入各自跑 `scripts/extract_cli.py`，逐行列出四字段最高分候选、`end_date_derived`、被拒 token 与退出码 | `python scripts/selfcheck.py` |
 | `docs/checks/selfcheck.json` | 上面第 1 组输入（`fixtures/sample_doc.json`）的完整 JSON 结果 | 同上 |
+| `docs/checks/import-audit.log` | `extractor/` / `standalone/` / `integration/` 三个包里**每一条 import** 的逐行判定（`stdlib` / `local` / `THIRD-PARTY`），末行 `third_party: none` | `python scripts/import_audit.py`（用 `sys.stdlib_module_names` 判定，不看本机装了什么） |
+| `docs/checks/clean-run.log` | 干净环境复跑记录：commit、文件数、Python 版本、pip 安装行、pytest 输出、`exit_code` | 在空目录 + 全新 venv 里跑一遍 |
 
 复现证据（两条命令都会**重写**上面的文件，所以文件不可能是手写编造的）：
 
@@ -204,6 +206,7 @@ python scripts/run_tests.py
 python scripts/make_evidence.py
 python scripts/fixtures_index.py
 python scripts/selfcheck.py
+python scripts/import_audit.py   # 重写 import-audit.log
 ```
 
 `make_evidence.py` 的实际输出：`rows=198 pass=198 fail=0`，退出码 0。

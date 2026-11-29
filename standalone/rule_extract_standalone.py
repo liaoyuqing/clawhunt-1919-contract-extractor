@@ -79,7 +79,7 @@ def find_dates(text: str):
 
 
 WINDOW = 40
-TOKEN_RE = re.compile(r"[A-Z0-9][A-Z0-9\-/]{5,31}")   # 需求原文：锚点后 40 字符内 [A-Z0-9\-/]{6,32}
+TOKEN_RE = re.compile(r"(?=[A-Z0-9\-/]{6,32})[A-Z0-9][A-Z0-9\-/]{5,31}")   # 需求原文 [A-Z0-9\-/]{6,32}
 ANCHOR_RE = re.compile(r"(合同编号|合同号|合同号码|协议书编号|协议编号|编号|"
                        r"Contract\s*No\.?|Agreement\s*No\.?|No\.)", re.IGNORECASE)
 _DATE_LIKE = re.compile(r"((19|20)[0-9]{2})[-/.]([0-9]{1,2})[-/.]([0-9]{1,2})")

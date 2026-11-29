@@ -17,9 +17,10 @@ from typing import List, Optional, Sequence, Tuple
 from .normalize import Structure
 
 WINDOW = 40
-# 需求原文：锚点后 40 字符窗口内匹配 [A-Z0-9\-/]{6,32}，因此只收大写字母、数字与 -/，
-# 小写字母与点号一律不在字符集内（扩展写法由调用方在归一化阶段做大写化，不在抽取器里放水）。
-TOKEN_RE = re.compile(r"[A-Z0-9][A-Z0-9\-/]{5,31}")
+# 需求原文：锚点后 40 字符窗口内匹配 [A-Z0-9\-/]{6,32}。
+# 字符集与长度都与原文逐字一致；前面的先行断言只额外要求首字符是字母或数字，
+# 避免把 "-2026-001" 这种以分隔符开头的片段当成编号。
+TOKEN_RE = re.compile(r"(?=[A-Z0-9\-/]{6,32})[A-Z0-9][A-Z0-9\-/]{5,31}")
 ANCHOR_RE = re.compile(
     r"(合同编号|合同号|合同号码|协议书编号|协议编号|编号|"
     r"Contract\s*No\.?|Agreement\s*No\.?|No\.)",

@@ -1,0 +1,55 @@
+file                               line kind           module
+extractor/__init__.py              5    stdlib         __future__
+extractor/__init__.py              7    local          .api
+extractor/__init__.py              8    local          .normalize
+extractor/api.py                   6    stdlib         __future__
+extractor/api.py                   8    stdlib         typing
+extractor/api.py                   10   local          .
+extractor/api.py                   11   local          .normalize
+extractor/cnnum.py                 6    stdlib         __future__
+extractor/contract_no.py           11   stdlib         __future__
+extractor/contract_no.py           13   stdlib         re
+extractor/contract_no.py           14   stdlib         dataclasses
+extractor/contract_no.py           15   stdlib         typing
+extractor/contract_no.py           17   local          .normalize
+extractor/dates.py                 11   stdlib         __future__
+extractor/dates.py                 13   stdlib         calendar
+extractor/dates.py                 14   stdlib         re
+extractor/dates.py                 15   stdlib         dataclasses
+extractor/dates.py                 16   stdlib         datetime
+extractor/dates.py                 17   stdlib         typing
+extractor/dates.py                 19   local          .cnnum
+extractor/normalize.py             15   stdlib         __future__
+extractor/normalize.py             17   stdlib         dataclasses
+extractor/normalize.py             18   stdlib         typing
+extractor/service_period.py        12   stdlib         __future__
+extractor/service_period.py        14   stdlib         re
+extractor/service_period.py        15   stdlib         dataclasses
+extractor/service_period.py        16   stdlib         datetime
+extractor/service_period.py        17   stdlib         typing
+extractor/service_period.py        19   local          .cnnum
+extractor/service_period.py        20   local          .dates
+extractor/service_period.py        21   local          .normalize
+extractor/sign_date.py             11   stdlib         __future__
+extractor/sign_date.py             13   stdlib         re
+extractor/sign_date.py             14   stdlib         typing
+extractor/sign_date.py             16   local          .dates
+extractor/sign_date.py             17   local          .normalize
+standalone/rule_extract_standalone.py 11   stdlib         __future__
+standalone/rule_extract_standalone.py 13   stdlib         calendar
+standalone/rule_extract_standalone.py 14   stdlib         json
+standalone/rule_extract_standalone.py 15   stdlib         re
+standalone/rule_extract_standalone.py 16   stdlib         sys
+standalone/rule_extract_standalone.py 17   stdlib         datetime
+integration/stub_router.py         10   stdlib         __future__
+integration/stub_router.py         12   stdlib         sys
+integration/stub_router.py         13   stdlib         pathlib
+integration/stub_router.py         14   stdlib         typing
+integration/stub_router.py         20   local          extractor
+
+--------
+files_scanned: 10
+imports_total: 47
+third_party: none
+python: 3.11.9
+exit_code: 0

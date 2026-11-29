@@ -220,7 +220,7 @@ tests/test_structure_input.py::test_limit_is_respected PASSED            [ 99%]
 tests/test_structure_input.py::test_page_numbers_preserved PASSED        [ 99%]
 tests/test_structure_input.py::test_no_candidate_fields_are_empty_lists PASSED [100%]
 
-============================= 213 passed in 5.31s =============================
+============================= 213 passed in 5.78s =============================
 
 --------
 command: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -v  (在仓库根目录执行)
@@ -228,4 +228,4 @@ python: 3.11.9
 pytest: 8.3.4
 platform: Windows 10
 exit_code: 0
-finished_at: 2026-11-29 13:33:02 +0800
+finished_at: 2026-11-29 13:52:25 +0800
