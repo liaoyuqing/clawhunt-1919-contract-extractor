@@ -12,8 +12,10 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "checks" / "import-audit.log"
-PACKAGES = ("extractor", "standalone", "integration")
-LOCAL = {"extractor", "integration", "standalone"}
+CORE = ("extractor", "standalone", "integration")   # 必须零第三方
+WEB = ("app",)                                       # 允许 fastapi/httpx（项目统一技术约定）
+ALLOWED_WEB = {"fastapi", "httpx", "starlette", "pydantic"}
+LOCAL = {"extractor", "integration", "standalone", "app"}
 
 
 def _imports(path: pathlib.Path):
@@ -37,8 +39,8 @@ def classify(module: str) -> str:
 
 
 def main() -> int:
-    rows, bad = [], []
-    for package in PACKAGES:
+    rows, bad, web = [], [], []
+    for package in CORE + WEB:
         for path in sorted((ROOT / package).rglob("*.py")):
             if "__pycache__" in path.parts:
                 continue
@@ -47,20 +49,26 @@ def main() -> int:
                 kind = classify(module)
                 rows.append("%-34s %-4d %-14s %s" % (rel, lineno, kind, module))
                 if kind == "THIRD-PARTY":
-                    bad.append(rel + ":" + str(lineno) + " " + module)
+                    if package in WEB and module.split(".")[0] in ALLOWED_WEB:
+                        web.append(rel + ":" + str(lineno) + " " + module)
+                    else:
+                        bad.append(rel + ":" + str(lineno) + " " + module)
     header = "%-34s %-4s %-14s %s" % ("file", "line", "kind", "module")
     footer = [
         "",
         "--------",
         "files_scanned: " + str(len({row.split()[0] for row in rows})),
         "imports_total: " + str(len(rows)),
-        "third_party: " + (", ".join(bad) if bad else "none"),
+        "third_party_in_core: " + (", ".join(bad) if bad else "none"),
+        "third_party_in_web_shell: " + (", ".join(web) if web else "none"),
+        "note: core = extractor / standalone / integration must stay stdlib-only;",
+        "      app/ is the optional FastAPI shell allowed by the project tech stack.",
         "python: " + sys.version.split()[0],
         "exit_code: " + ("1" if bad else "0"),
     ]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join([header] + rows + footer) + "\n", encoding="utf-8", newline="\n")
-    print("imports=" + str(len(rows)) + " third_party=" + (str(len(bad)) if bad else "0"))
+    print("imports=" + str(len(rows)) + " third_party_in_core=" + str(len(bad)) + " third_party_in_web_shell=" + str(len(web)))
     for item in bad:
         print("THIRD-PARTY " + item)
     return 1 if bad else 0

@@ -1,3 +1,17 @@
-# Test-only dependency. The extractor itself has zero third-party runtime deps
-# (Python 3.11+ standard library only).
+# Third-party packages used by this order, all in the test + web-shell scope:
+#   pytest        - runs the four acceptance test files
+#   fastapi/httpx - the optional FastAPI shell (app/fastapi_adapter.py) and its tests
+#
+# The rule extractor (extractor/) and the single-file offline build (standalone/)
+# import no third-party package; scripts/import_audit.py proves it line by line
+# and writes docs/checks/import-audit.log.
+#
+# This order extracts fields and stores nothing, so SQLAlchemy / Alembic /
+# PostgreSQL / Redis are deliberately absent - those belong to the persistence
+# orders, not here.
+#
+# Keep this file ASCII-only: pip on a GBK-locale Windows host decodes plain
+# UTF-8 requirement files with the local codepage and fails on non-ASCII bytes.
 pytest==8.3.4
+fastapi==0.115.6
+httpx==0.28.1

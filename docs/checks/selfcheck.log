@@ -16,4 +16,4 @@ command: python scripts/selfcheck.py  (在仓库根目录执行，不需要 pyte
 python: 3.11.9
 platform: Windows 10
 exit_code: 0
-finished_at: 2026-11-29 13:57:26 +0800
+finished_at: 2026-11-29 14:05:11 +0800

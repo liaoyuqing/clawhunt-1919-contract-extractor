@@ -7,7 +7,7 @@
 
 * 纯 Python 3.11 标准库实现，**运行期零第三方依赖**；
 * 不做模型推断，全部是可读、可审计、可回归的确定性规则；
-* 40 条虚构夹具、216 条 pytest 断言全部通过（原始输出见 `docs/checks/pytest.log`）；另有一份**单文件离线版** `standalone/rule_extract_standalone.py`，不装 pytest 也能跑出 `PASS 24 checks, FAIL 0`。
+* 40 条虚构夹具、219 条 pytest 断言全部通过（原始输出见 `docs/checks/pytest.log`）；另有一份**单文件离线版** `standalone/rule_extract_standalone.py`，不装 pytest 也能跑出 `PASS 24 checks, FAIL 0`。
 
 数据全部虚构：文中的企业名、编号、电话均为编造，不含任何真实个人信息或客户名称。
 
@@ -17,13 +17,13 @@
 
 | 项 | 说明 |
 | --- | --- |
-| 运行期依赖 | **无**。只要 Python 3.11 及以上（实测 3.11.9），标准库 `re` / `datetime` / `calendar` / `dataclasses` 即可 |
-| 测试依赖 | 只有 `pytest`（`requirements.txt` 里钉 8.3.4），不依赖任何网络、数据库或外部账号 |
-| 数据库 / 凭证 | 不需要。抽取器是纯函数，不读环境变量、不连 PostgreSQL / Redis、不写文件 |
+| 运行期依赖 | 核心抽取器 **无**：只要 Python 3.11+（实测 3.11.9）与标准库 `re` / `datetime` / `calendar` / `dataclasses`。Web 层按项目统一技术约定用 FastAPI（`app/fastapi_adapter.py`，薄壳，可选装） |
+| 测试依赖 | `pytest==8.3.4`；接口测试另需 `fastapi==0.115.6` + `httpx==0.28.1`（`requirements.txt` 一并钉死）。不依赖网络、数据库或外部账号 |
+| 数据库 / 凭证 | 不需要。抽取器是纯函数，不读环境变量、不连 PostgreSQL / Redis、不写文件。本单只做抽取，不落库，所以没有引入 SQLAlchemy / Alembic —— 那些属于落库工单 |
 | 离线单文件版 | `standalone/rule_extract_standalone.py`：单文件、不 import 仓库内任何模块、不装任何包即可跑（`python standalone/rule_extract_standalone.py` 打印 `PASS 24 checks, FAIL 0`） |
 
 ```bash
-# 1) 装测试依赖（只有 pytest）
+# 1) 装依赖（pytest + FastAPI 接口测试用包）
 python -m pip install -r requirements.txt
 
 # 2) 跑全量用例（仓库根目录执行）
@@ -33,10 +33,10 @@ python -m pytest -q
 预期输出（真实截取，完整原始输出与退出码见 `docs/checks/pytest.log`）：
 
 ```text
-........................................................................ [ 34%]
-........................................................................ [ 68%]
-.................................................................        [100%]
-216 passed in 9.20s
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+........................................................................ [100%]
+219 passed, 1 warning in 5.68s
 ```
 
 Windows 下也可以直接 `pwsh scripts/verify.ps1`；类 Unix 环境 `bash scripts/verify.sh`。
@@ -190,13 +190,14 @@ result = rule_extract_basic(structure, limit=3)
 
 | 文件 | 内容 | 怎么来的 |
 | --- | --- | --- |
-| `docs/checks/pytest.log` | `python -m pytest -v` 的完整原始输出，末行为 `216 passed`，footer 记 `exit_code: 0`、Python 与 pytest 版本、时间 | `python scripts/run_tests.py` 捕获子进程输出写入 |
+| `docs/checks/pytest.log` | `python -m pytest -v` 的完整原始输出，末行为 `219 passed`，footer 记 `exit_code: 0`、Python 与 pytest 版本、时间 | `python scripts/run_tests.py` 捕获子进程输出写入 |
 | `docs/checks/ac-evidence.log` | **199 行**（1 行表头 + 198 条断言），字段固定为 `AC｜检查项｜期望值｜实测值｜证据文件` | `python scripts/make_evidence.py` 真跑 40 条夹具后现算 |
 | `docs/checks/ac-evidence.json` | 同上内容的结构化版本（`ac` / `item` / `expect` / `actual` / `evidence` / `pass`） | 同上 |
 | `docs/checks/fixtures-index.log` | 40 条夹具的编号、说明、四个字段期望值与推算标记一览 | `python scripts/fixtures_index.py` |
 | `docs/checks/selfcheck.log` | **不依赖 pytest** 的端到端自检：3 组输入各自跑 `scripts/extract_cli.py`，逐行列出四字段最高分候选、`end_date_derived`、被拒 token 与退出码 | `python scripts/selfcheck.py` |
 | `docs/checks/selfcheck.json` | 上面第 1 组输入（`fixtures/sample_doc.json`）的完整 JSON 结果 | 同上 |
-| `docs/checks/import-audit.log` | `extractor/` / `standalone/` / `integration/` 三个包里**每一条 import** 的逐行判定（`stdlib` / `local` / `THIRD-PARTY`），末行 `third_party: none` | `python scripts/import_audit.py`（用 `sys.stdlib_module_names` 判定，不看本机装了什么） |
+| `docs/checks/import-audit.log` | `extractor/` / `standalone/` / `integration/` / `app/` 里**每一条 import** 的逐行判定（`stdlib` / `local` / `THIRD-PARTY`），末行 `third_party_in_core: none`、`third_party_in_web_shell:` 仅 fastapi | `python scripts/import_audit.py`（用 `sys.stdlib_module_names`，不看本机装了什么） |
+| `docs/checks/api-smoke.log` | FastAPI 薄壳真起路由的冒烟结果：`status_code`、四字段值、`end_date_derived`、`verdict`、`exit_code` | `python scripts/api_smoke.py`（TestClient 真发 HTTP 请求） |
 | `docs/checks/clean-run.log` | 干净环境复跑记录：commit、文件数、Python 版本、pip 安装行、pytest 输出、`exit_code` | 在空目录 + 全新 venv 里跑一遍 |
 
 复现证据（两条命令都会**重写**上面的文件，所以文件不可能是手写编造的）：
@@ -235,12 +236,16 @@ AC4 不只靠「某条夹具碰巧没抽出来」。`tests/test_ac4_negative.py`
 
 ### 4.5 干净环境复跑
 
-复跑不靠本机残留：在**新建的空目录**里，用 `git archive HEAD` 导出**受版本管理的 41 个文件**（不含 `__pycache__` / `.pytest_cache` / 本机任何缓存），
-在其中 `python -m venv .venv` 建全新环境，只 `pip install -r requirements.txt`（仅 pytest==8.3.4 及其依赖），再跑全量用例和单文件离线版。
+复跑不靠本机残留。仓库里带一条可复现脚本 `scripts/clean_room.ps1`：
 
-实测（`docs/checks/clean-run.log`）：`files_extracted: 41`、`python: 3.11.9`、`pytest: 8.3.4`、
-`Successfully installed colorama-0.4.6 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-8.3.4`、
-`216 passed`、`standalone: PASS 24 checks, FAIL 0`、`exit_code: 0`、`verdict: PASS`。
+1. `git archive HEAD` 导出**受版本管理的 47 个文件**到系统临时目录（不含 `__pycache__` / `.pytest_cache` / 本机任何缓存，也不在你的工作副本里）；
+2. 在该临时目录 `python -m venv .venv` 建全新环境；
+3. 只 `pip install -r requirements.txt`；
+4. 跑全量 pytest 与单文件离线版，把结果写回 `docs/checks/clean-run.log`。
+
+实测（`docs/checks/clean-run.log` 原文）：`files_extracted: 47`、`python: 3.11.9`、`pytest: 8.3.4`、`fastapi: 0.115.6`、
+`Successfully installed ... fastapi-0.115.6 ... httpx-0.28.1 ... pytest-8.3.4 ...`、
+`219 passed, 1 warning in 0.74s`、`standalone: PASS 24 checks, FAIL 0`、`exit_code: 0`、`verdict: PASS`。
 即：仓库里没有、也不需要本机任何未提交文件。
 
 ---
@@ -254,7 +259,7 @@ AC4 不只靠「某条夹具碰巧没抽出来」。`tests/test_ac4_negative.py`
 | 上游（合同解析工单） | 产出 `{"pages": [{"page_no": 1, "blocks": [{"type": "text", "text": "..."}]}]}`。只要给出块文本即可，抽取器不关心它是 PDF 文本层还是 OCR 结果 |
 | 本模块 | `build_response(payload)` 返回 `{"api_version", "fields", "meta", "needs_review"}`；`needs_review` 在任一字段 `conflict=true` 时为真 |
 | 下游（置信度计算 / 人工核对台） | 只读 `fields` 与 `meta`，用 `score` 降序、`conflict` 降分；用 `char_start` / `char_end` 在原文档高亮 |
-| 路由 | `ROUTE_CONTRACT` 以纯文本给出（`POST /internal/doc-automation/contract/extract-basic`），本仓库**不 import 任何 Web 框架**；接入方按契约自行注册，调用 `handle(payload)` 即可 |
+| 路由 | `ROUTE_CONTRACT` 以纯文本给出（`POST /internal/doc-automation/contract/extract-basic`）。`integration/stub_router.py` 与核心抽取器**不 import 任何 Web 框架**；按项目统一技术约定另给薄壳 `app/fastapi_adapter.py`（`python scripts/api_smoke.py` 真起路由验证，见 `docs/checks/api-smoke.log`）。接入方也可直接用 `handle(payload)` |
 | 存储 | 本模块不写库。业务表统一字段（`id` / `org_id` / `site_id` / `created_at` / `created_by` / `updated_at` / `deleted_at`）由调用方在落库时补齐 |
 
 依赖其他工单的接口时一律用接口桩先行，本仓库不引用任何外部服务、不发任何网络请求。
@@ -273,12 +278,13 @@ extractor/            规则实现（按规则分模块，互不依赖外部库�
   contract_no.py      R1–R5：锚点、40 字符窗口、三类排除
   sign_date.py        R8–R9：签署页优先、标签与句式打分
   service_period.py   R10–R14：三种服务期写法与月数推算
-tests/                4 个 AC 测试 + 结构形状测试 + 接口桩冒烟
+tests/                4 个 AC 测试 + 结构形状 + 接口桩 + FastAPI 适配层
 fixtures/             cases.json（40 条夹具）、sample_doc.json（示例输入）
 integration/          对接点接口桩（纯函数 + 文本路由契约，无第三方 import）
 standalone/           rule_extract_standalone.py（单文件离线版，只用标准库）
-scripts/              verify.sh / verify.ps1 / run_tests.py / make_evidence.py / fixtures_index.py / extract_cli.py / selfcheck.py
-docs/checks/          pytest.log、ac-evidence.log、ac-evidence.json、fixtures-index.log、clean-run.log、selfcheck.log、selfcheck.json
+app/                  fastapi_adapter.py（FastAPI 薄壳，可选依赖）+ __init__.py
+scripts/              verify.sh / verify.ps1 / run_tests.py / make_evidence.py / fixtures_index.py / extract_cli.py / selfcheck.py / import_audit.py / api_smoke.py
+docs/checks/          pytest.log、ac-evidence.log/.json、fixtures-index.log、clean-run.log、selfcheck.log/.json、import-audit.log、api-smoke.log
 ```
 
 ---

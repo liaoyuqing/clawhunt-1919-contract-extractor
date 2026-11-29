@@ -46,10 +46,18 @@ integration/stub_router.py         12   stdlib         sys
 integration/stub_router.py         13   stdlib         pathlib
 integration/stub_router.py         14   stdlib         typing
 integration/stub_router.py         20   local          extractor
+app/fastapi_adapter.py             9    stdlib         __future__
+app/fastapi_adapter.py             11   stdlib         typing
+app/fastapi_adapter.py             13   THIRD-PARTY    fastapi
+app/fastapi_adapter.py             15   local          integration.stub_router
+app/fastapi_adapter.py             35   THIRD-PARTY    fastapi
 
 --------
-files_scanned: 10
-imports_total: 47
-third_party: none
+files_scanned: 11
+imports_total: 52
+third_party_in_core: none
+third_party_in_web_shell: app/fastapi_adapter.py:13 fastapi, app/fastapi_adapter.py:35 fastapi
+note: core = extractor / standalone / integration must stay stdlib-only;
+      app/ is the optional FastAPI shell allowed by the project tech stack.
 python: 3.11.9
 exit_code: 0

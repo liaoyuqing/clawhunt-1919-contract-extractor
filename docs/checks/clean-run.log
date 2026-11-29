@@ -1,28 +1,28 @@
-﻿clean-room rerun (no local leftovers)
+clean-room rerun (no local leftovers)
 --------
-commit: a777309
-files_extracted: 41
+commit: f6cafe5
+files_extracted: 47
 python: 3.11.9
 pytest: 8.3.4
-venv: fresh python -m venv .venv inside the extracted tree
+fastapi: 0.115.6
+venv: fresh python -m venv .venv inside the extracted tree (temp dir, not the working copy)
 install: pip install -r requirements.txt
-  Collecting pytest==8.3.4 (from -r requirements.txt (line 3))
-  Using cached pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
-  Collecting colorama (from pytest==8.3.4->-r requirements.txt (line 3))
-  Collecting iniconfig (from pytest==8.3.4->-r requirements.txt (line 3))
-  Collecting packaging (from pytest==8.3.4->-r requirements.txt (line 3))
-  Collecting pluggy<2,>=1.5 (from pytest==8.3.4->-r requirements.txt (line 3))
-  Using cached pytest-8.3.4-py3-none-any.whl (343 kB)
-  Installing collected packages: pluggy, packaging, iniconfig, colorama, pytest
-  Successfully installed colorama-0.4.6 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-8.3.4
+  Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 colorama-0.4.6 fastapi-0.115.6 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pytest-8.3.4 starlette-0.41.3 typing-extensions-4.16.0 typing-inspection-0.4.5
 standalone: PASS 24 checks, FAIL 0
-fixtures: cases=40 (fixtures/cases.json -> cases[])
+fixtures: cases=40
 
 pytest output:
-  ........................................................................ [ 33%]
-  ........................................................................ [ 66%]
-  ........................................................................ [100%]
-  216 passed in 1.00s
+  ........................................................................ [ 32%]
+  ........................................................................ [ 65%]
+  ........................................................................ [ 98%]
+  ...                                                                      [100%]
+  ============================== warnings summary ===============================
+  .venv\Lib\site-packages\starlette\testclient.py:40
+    E:\Temp\cleanroom-bdb94c41\src\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+      _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+  
+  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+  219 passed, 1 warning in 0.74s
 
 exit_code: 0
 verdict: PASS

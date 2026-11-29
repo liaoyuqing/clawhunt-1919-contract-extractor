@@ -1,0 +1,13 @@
+fastapi adapter smoke (TestClient, real HTTP route)
+--------
+path: /internal/doc-automation/contract/extract-basic
+status_code: 200
+contract_no: "HT-2026-0311"
+sign_date: "2026-03-01"
+service_start: "2026-03-01"
+service_end: "2027-02-28"
+end_date_derived: True
+needs_review: False
+
+verdict: PASS
+exit_code: 0
