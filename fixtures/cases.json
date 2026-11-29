@@ -1,0 +1,1731 @@
+{
+  "version": 1,
+  "currency": "fictional-only",
+  "note": "全部为虚构数据，企业名、编号、电话均为编造",
+  "cases": [
+    {
+      "id": "F01",
+      "note": "标准「合同编号」锚点 + 连字符编号，起止句服务期",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间平台入驻服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：MSP-2026-0001"
+              },
+              {
+                "type": "text",
+                "text": "甲方（会员企业）：星澜智造（虚构）"
+              },
+              {
+                "type": "text",
+                "text": "乙方（运营方）：会员空间平台（虚构）"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "第二条 服务期限"
+              },
+              {
+                "type": "text",
+                "text": "本协议服务期限自 2026 年 3 月 1 日起至 2027 年 2 月 28 日止。"
+              }
+            ]
+          },
+          {
+            "page_no": 3,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "第八条 签署"
+              },
+              {
+                "type": "text",
+                "text": "甲方（盖章）：星澜智造"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 2 月 20 日"
+              },
+              {
+                "type": "text",
+                "text": "乙方（盖章）：会员空间平台"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 2 月 20 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "MSP-2026-0001",
+        "sign_date": "2026-02-20",
+        "service_start": "2026-03-01",
+        "service_end": "2027-02-28",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F02",
+      "note": "锚点「编号」+ 斜杠编号",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "资源对接服务合同"
+              },
+              {
+                "type": "text",
+                "text": "编号：RES/2026/0042"
+              },
+              {
+                "type": "text",
+                "text": "本协议由双方于 2026 年 4 月 8 日签订。"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 4 月 15 日起至 2026 年 10 月 14 日止。"
+              }
+            ]
+          },
+          {
+            "page_no": 3,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "签署日期：2026 年 4 月 8 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "RES/2026/0042",
+        "sign_date": "2026-04-08",
+        "service_start": "2026-04-15",
+        "service_end": "2026-10-14",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F03",
+      "note": "英文锚点 Contract No.",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Service Agreement"
+              },
+              {
+                "type": "text",
+                "text": "Contract No.: SA-2026-7781"
+              },
+              {
+                "type": "text",
+                "text": "Date of Signing: 2026-05-06"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Term of service: from 2026-05-10 to 2027-05-09."
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "SA-2026-7781",
+        "sign_date": "2026-05-06",
+        "service_start": "2026-05-10",
+        "service_end": "2027-05-09",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F04",
+      "note": "锚点与编号之间带全角冒号与空格",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "知识库与 SOP 工作台服务合同"
+              },
+              {
+                "type": "text",
+                "text": "合同编号 ：  KB-SOP-2026-11"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026.06.01"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026.06.10 起至 2026.12.09 止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "KB-SOP-2026-11",
+        "sign_date": "2026-06-01",
+        "service_start": "2026-06-10",
+        "service_end": "2026-12-09",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F05",
+      "note": "编号为纯字母加数字的长串",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "商机流转平台接入协议"
+              },
+              {
+                "type": "text",
+                "text": "合同号：OPP2026ABCD8888"
+              },
+              {
+                "type": "text",
+                "text": "本协议于 2026 年 7 月 1 日签订。"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限为 6 个月，自 2026 年 7 月 10 日起。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "OPP2026ABCD8888",
+        "sign_date": "2026-07-01",
+        "service_start": "2026-07-10",
+        "service_end": "2027-01-09",
+        "end_date_derived": true
+      }
+    },
+    {
+      "id": "F06",
+      "note": "签约日期用中文大写数字",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员数据中台服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：DATA-2026-0101"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "签订日期：贰零贰陆年叁月壹日"
+              },
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 3 月 5 日起至 2028 年 3 月 4 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "DATA-2026-0101",
+        "sign_date": "2026-03-01",
+        "service_start": "2026-03-05",
+        "service_end": "2028-03-04",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F07",
+      "note": "日期用点分隔且无前导零",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "招商业务员工作台合同"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：CRM.2026.088"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026.8.3"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期自 2026.8.15 起至 2027.8.14 止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "CRM.2026.088",
+        "sign_date": "2026-08-03",
+        "service_start": "2026-08-15",
+        "service_end": "2027-08-14",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F08",
+      "note": "日期用斜杠分隔",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "管理驾驶舱建设合同"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：DASH/2026/9"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026/9/2"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026/9/10 起至 2027/3/9 止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "DASH/2026/9",
+        "sign_date": "2026-09-02",
+        "service_start": "2026-09-10",
+        "service_end": "2027-03-09",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F09",
+      "note": "月份与日期为中文小写数字",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "官网改版服务合同"
+              },
+              {
+                "type": "text",
+                "text": "编号：WEB-2026-13"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：二〇二六年十月八日"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 10 月 20 日起至 2027 年 4 月 19 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "WEB-2026-13",
+        "sign_date": "2026-10-08",
+        "service_start": "2026-10-20",
+        "service_end": "2027-04-19",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F10",
+      "note": "大写日期含拾（贰零贰陆年拾贰月贰拾伍日）",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "年度会员服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：YEAR-2026-25"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "签订日期：贰零贰陆年拾贰月贰拾伍日"
+              },
+              {
+                "type": "text",
+                "text": "服务期限：自 2027 年 1 月 1 日起至 2027 年 12 月 31 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "YEAR-2026-25",
+        "sign_date": "2026-12-25",
+        "service_start": "2027-01-01",
+        "service_end": "2027-12-31",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F11",
+      "note": "为期 12 个月，自…起 → 推算结束日",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "AI 辅助工具试点协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：AIT-2026-31"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限：为期 12 个月，自 2026 年 3 月 1 日起。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 2 月 18 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "AIT-2026-31",
+        "sign_date": "2026-02-18",
+        "service_start": "2026-03-01",
+        "service_end": "2027-02-28",
+        "end_date_derived": true
+      }
+    },
+    {
+      "id": "F12",
+      "note": "服务期一年（无起始日之外的月数单位）",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "资源对接年度服务合同"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：RSC-2026-42"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期一年，自 2026 年 5 月 1 日起。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 4 月 22 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "RSC-2026-42",
+        "sign_date": "2026-04-22",
+        "service_start": "2026-05-01",
+        "service_end": "2027-04-30",
+        "end_date_derived": true
+      }
+    },
+    {
+      "id": "F13",
+      "note": "中文大写月数「叁个月」",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "短周期活动运营协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：EVT-2026-55"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限为期 叁 个月，自 2026 年 6 月 15 日起。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 6 月 1 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "EVT-2026-55",
+        "sign_date": "2026-06-01",
+        "service_start": "2026-06-15",
+        "service_end": "2026-09-14",
+        "end_date_derived": true
+      }
+    },
+    {
+      "id": "F14",
+      "note": "起始日 + 24 个月，人工核对结束日推算",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "两年期会员空间服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：TWO-2026-66"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限为期 24 个月，自 2026 年 1 月 31 日起。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 1 月 12 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "TWO-2026-66",
+        "sign_date": "2026-01-12",
+        "service_start": "2026-01-31",
+        "service_end": "2028-01-30",
+        "end_date_derived": true
+      }
+    },
+    {
+      "id": "F15",
+      "note": "起止句用「至…止」并跨页",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间场地使用协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：SITE-2026-77"
+              },
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 9 月 1 日起"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "至 2027 年 8 月 31 日止。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 8 月 20 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "SITE-2026-77",
+        "sign_date": "2026-08-20",
+        "service_start": "2026-09-01",
+        "service_end": "2027-08-31",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F16",
+      "note": "起止句用波浪号连接",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员活动共建协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：ACT-2026-88"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限 2026 年 11 月 1 日 ~ 2027 年 1 月 31 日。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 10 月 25 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "ACT-2026-88",
+        "sign_date": "2026-10-25",
+        "service_start": "2026-11-01",
+        "service_end": "2027-01-31",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F17",
+      "note": "正文有多个日期，签约日期取签署页标签",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间平台综合服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：CMP-2026-99"
+              },
+              {
+                "type": "text",
+                "text": "本协议经双方友好协商，于 2026 年 1 月 5 日达成一致。"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 2 月 1 日起至 2027 年 1 月 31 日止。"
+              }
+            ]
+          },
+          {
+            "page_no": 3,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "甲方（盖章）：澜图科技（虚构）"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 1 月 18 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "CMP-2026-99",
+        "sign_date": "2026-01-18",
+        "service_start": "2026-02-01",
+        "service_end": "2027-01-31",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F18",
+      "note": "标签写作「签署日期」",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "知识库运营服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：KBS-2026-12"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 3 月 10 日起至 2026 年 9 月 9 日止。"
+              }
+            ]
+          },
+          {
+            "page_no": 3,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "签署日期：2026 年 3 月 2 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "KBS-2026-12",
+        "sign_date": "2026-03-02",
+        "service_start": "2026-03-10",
+        "service_end": "2026-09-09",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F19",
+      "note": "无签署页，退回首部「签订于」句式",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员权益服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：BEN-2026-14"
+              },
+              {
+                "type": "text",
+                "text": "本协议于 2026 年 4 月 1 日签订，双方确认如下条款。"
+              },
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 4 月 10 日起至 2026 年 10 月 9 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "BEN-2026-14",
+        "sign_date": "2026-04-01",
+        "service_start": "2026-04-10",
+        "service_end": "2026-10-09",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F20",
+      "note": "签约日期在落款行右对齐，无冒号",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间入驻协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：ENT-2026-15"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 6 月 1 日起至 2027 年 5 月 31 日止。"
+              }
+            ]
+          },
+          {
+            "page_no": 3,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "甲方：星屿文化（虚构）    签约日期 2026 年 5 月 26 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "ENT-2026-15",
+        "sign_date": "2026-05-26",
+        "service_start": "2026-06-01",
+        "service_end": "2027-05-31",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F21",
+      "note": "签署页两个落款日期，取第一个（甲方）",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务外包协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：OUT-2026-16"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 7 月 1 日起至 2026 年 12 月 31 日止。"
+              }
+            ]
+          },
+          {
+            "page_no": 3,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "甲方（盖章）：云枢信息（虚构）"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 6 月 20 日"
+              },
+              {
+                "type": "text",
+                "text": "乙方（盖章）：会员空间平台"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 6 月 22 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "OUT-2026-16",
+        "sign_date": "2026-06-20",
+        "service_start": "2026-07-01",
+        "service_end": "2026-12-31",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F22",
+      "note": "签约日期为中文大写且带「签订时间」标签",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间数字资产服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：DIG-2026-17"
+              },
+              {
+                "type": "text",
+                "text": "签订时间：贰零贰陆年玖月拾捌日"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 10 月 1 日起至 2027 年 9 月 30 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "DIG-2026-17",
+        "sign_date": "2026-09-18",
+        "service_start": "2026-10-01",
+        "service_end": "2027-09-30",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F23",
+      "note": "合同编号锚点重复且不一致 → conflict=true",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议（正文）"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：CONF-2026-A1"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 2 月 1 日起至 2026 年 7 月 31 日止。"
+              }
+            ]
+          },
+          {
+            "page_no": 3,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "附件一 补充协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：CONF-2026-B2"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 1 月 28 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "CONF-2026-A1",
+        "sign_date": "2026-01-28",
+        "service_start": "2026-02-01",
+        "service_end": "2026-07-31",
+        "conflict": true
+      }
+    },
+    {
+      "id": "F24",
+      "note": "两个不同服务期段落 → service_start 冲突",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "双阶段服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：TWO-2026-18"
+              },
+              {
+                "type": "text",
+                "text": "第一阶段服务期限自 2026 年 3 月 1 日起至 2026 年 5 月 31 日止。"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "第二阶段服务期限自 2026 年 6 月 1 日起至 2026 年 8 月 31 日止。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 2 月 24 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "TWO-2026-18",
+        "sign_date": "2026-02-24",
+        "service_start": "2026-03-01",
+        "service_end": "2026-05-31",
+        "conflict": true
+      }
+    },
+    {
+      "id": "F25",
+      "note": "编号锚点后是手机号 → 不得识别为合同编号",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：13800138000"
+              },
+              {
+                "type": "text",
+                "text": "联系人电话：138-0013-8000"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 2 月 2 日"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 2 月 10 日起至 2026 年 8 月 9 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": null,
+        "sign_date": "2026-02-02",
+        "service_start": "2026-02-10",
+        "service_end": "2026-08-09"
+      },
+      "reject_contract_no": [
+        "13800138000"
+      ]
+    },
+    {
+      "id": "F26",
+      "note": "编号锚点后是带分隔符的座机号 → 不得识别",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：021-58881234"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 3 月 3 日"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 3 月 10 日起至 2026 年 9 月 9 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": null,
+        "sign_date": "2026-03-03",
+        "service_start": "2026-03-10",
+        "service_end": "2026-09-09"
+      },
+      "reject_contract_no": [
+        "021-58881234"
+      ]
+    },
+    {
+      "id": "F27",
+      "note": "编号锚点后是 400 热线 → 不得识别",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：400-820-8820"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 4 月 4 日"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 4 月 10 日起至 2026 年 10 月 9 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": null,
+        "sign_date": "2026-04-04",
+        "service_start": "2026-04-10",
+        "service_end": "2026-10-09"
+      },
+      "reject_contract_no": [
+        "400-820-8820"
+      ]
+    },
+    {
+      "id": "F28",
+      "note": "编号锚点后是纯日期 → 不得识别",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：2026-03-01"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 3 月 1 日"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 3 月 10 日起至 2026 年 6 月 9 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": null,
+        "sign_date": "2026-03-01",
+        "service_start": "2026-03-10",
+        "service_end": "2026-06-09"
+      },
+      "reject_contract_no": [
+        "2026-03-01"
+      ]
+    },
+    {
+      "id": "F29",
+      "note": "编号锚点后是纯数字长串 → 不得识别",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：20260301000123"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 5 月 5 日"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 5 月 10 日起至 2026 年 11 月 9 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": null,
+        "sign_date": "2026-05-05",
+        "service_start": "2026-05-10",
+        "service_end": "2026-11-09"
+      },
+      "reject_contract_no": [
+        "20260301000123"
+      ]
+    },
+    {
+      "id": "F30",
+      "note": "锚点后先是手机号，紧随其后才是真编号",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：13900139000  编号：REAL-2026-77"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 6 月 6 日"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 6 月 10 日起至 2026 年 12 月 9 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "REAL-2026-77",
+        "sign_date": "2026-06-06",
+        "service_start": "2026-06-10",
+        "service_end": "2026-12-09"
+      },
+      "reject_contract_no": [
+        "13900139000"
+      ]
+    },
+    {
+      "id": "F31",
+      "note": "全角冒号与中文括号包裹的编号",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：（HT-2026-8899）"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 7 月 7 日"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 7 月 10 日起至 2027 年 1 月 9 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "HT-2026-8899",
+        "sign_date": "2026-07-07",
+        "service_start": "2026-07-10",
+        "service_end": "2027-01-09"
+      }
+    },
+    {
+      "id": "F32",
+      "note": "英文日期写成 Month D, YYYY 之外的回退：取带标签日期",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Overseas Member Service Agreement"
+              },
+              {
+                "type": "text",
+                "text": "Contract No.: GBL-2026-31"
+              },
+              {
+                "type": "text",
+                "text": "Date: 2026-08-08"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Term: from 2026-08-15 to 2027-02-14."
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "GBL-2026-31",
+        "sign_date": "2026-08-08",
+        "service_start": "2026-08-15",
+        "service_end": "2027-02-14",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F33",
+      "note": "单页精简合同（只有一段文本）",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议 合同编号：SIM-2026-01 签订日期：2026 年 2 月 28 日 服务期限自 2026 年 3 月 1 日起至 2026 年 5 月 31 日止。"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "SIM-2026-01",
+        "sign_date": "2026-02-28",
+        "service_start": "2026-03-01",
+        "service_end": "2026-05-31",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F34",
+      "note": "服务期 18 个月，起 2026 年 8 月 31 日（跨年边界）",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议（18 个月）"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：MID-2026-18"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限为期 18 个月，自 2026 年 8 月 31 日起。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 8 月 20 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "MID-2026-18",
+        "sign_date": "2026-08-20",
+        "service_start": "2026-08-31",
+        "service_end": "2028-02-28",
+        "end_date_derived": true
+      }
+    },
+    {
+      "id": "F35",
+      "note": "服务期 6 个月，起于 2 月 29 日（闰年边界）",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议（闰年）"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：LEAP-2028-29"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限为期 6 个月，自 2028 年 2 月 29 日起。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2028 年 2 月 20 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "LEAP-2028-29",
+        "sign_date": "2028-02-20",
+        "service_start": "2028-02-29",
+        "service_end": "2028-08-28",
+        "end_date_derived": true
+      }
+    },
+    {
+      "id": "F36",
+      "note": "服务期 3 个月，起于 11 月 30 日（短月边界）",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议（短月）"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：SHORT-2026-30"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限为期 3 个月，自 2026 年 11 月 30 日起。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 11 月 20 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "SHORT-2026-30",
+        "sign_date": "2026-11-20",
+        "service_start": "2026-11-30",
+        "service_end": "2027-02-27",
+        "end_date_derived": true
+      }
+    },
+    {
+      "id": "F37",
+      "note": "起止句中间插入「，试用期三个月，」分隔",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议（含试用）"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：TRI-2026-41"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 2026 年 9 月 1 日起，试用期 3 个月，至 2027 年 8 月 31 日止。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 8 月 25 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "TRI-2026-41",
+        "sign_date": "2026-08-25",
+        "service_start": "2026-09-01",
+        "service_end": "2027-08-31",
+        "end_date_derived": false
+      }
+    },
+    {
+      "id": "F38",
+      "note": "结构为 blocks 数组（无页码）",
+      "structure": {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "会员空间服务协议"
+          },
+          {
+            "type": "text",
+            "text": "合同编号：BLK-2026-52"
+          },
+          {
+            "type": "text",
+            "text": "服务期限自 2026 年 10 月 1 日起至 2027 年 3 月 31 日止。"
+          },
+          {
+            "type": "text",
+            "text": "签订日期：2026 年 9 月 26 日"
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "BLK-2026-52",
+        "sign_date": "2026-09-26",
+        "service_start": "2026-10-01",
+        "service_end": "2027-03-31"
+      }
+    },
+    {
+      "id": "F39",
+      "note": "编号出现在签署页，服务期在正文",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议"
+              },
+              {
+                "type": "text",
+                "text": "第一条 服务期限自 2026 年 12 月 1 日起至 2027 年 11 月 30 日止。"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "合同编号：TAIL-2026-63"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：2026 年 11 月 22 日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "TAIL-2026-63",
+        "sign_date": "2026-11-22",
+        "service_start": "2026-12-01",
+        "service_end": "2027-11-30"
+      }
+    },
+    {
+      "id": "F40",
+      "note": "大写年份 + 均为大写数字的完整起止句",
+      "structure": {
+        "pages": [
+          {
+            "page_no": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "会员空间服务协议（全大写日期）"
+              },
+              {
+                "type": "text",
+                "text": "合同编号：CAP-2026-74"
+              }
+            ]
+          },
+          {
+            "page_no": 2,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "服务期限自 贰零贰陆年叁月壹日起至 贰零贰柒年贰月贰拾捌日止。"
+              },
+              {
+                "type": "text",
+                "text": "签订日期：贰零贰陆年贰月贰拾日"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "contract_no": "CAP-2026-74",
+        "sign_date": "2026-02-20",
+        "service_start": "2026-03-01",
+        "service_end": "2027-02-28",
+        "end_date_derived": false
+      }
+    }
+  ]
+}
