@@ -37,6 +37,18 @@ def test_phone_tokens_are_rejected(token):
     assert verdict.reason in ("phone_like", "pure_number")
 
 
+@pytest.mark.parametrize("text,token", [
+    ("Contract No. HT-2026-0311 签订日期：2026-03-01", "HT-2026-0311"),
+    ("contract no.: ab-2026-77 有效期一年", "AB-2026-77"),
+    ("编号 crm/2026/0088，签订日 2026-03-02", "CRM/2026/0088"),
+])
+def test_lowercase_anchor_still_gets_uppercase_token(text, token):
+    """锚点词大小写不敏感，但抽出的编号按需求一律大写，不会因小写锚点漏抽。"""
+    structure = {"pages": [{"page_no": 1, "blocks": [{"type": "text", "text": text}]}]}
+    items = rule_extract_basic(structure)["contract_no"]
+    assert items and items[0]["value"] == token
+
+
 @pytest.mark.parametrize("token", DATE_TOKENS)
 def test_date_tokens_are_rejected(token):
     assert is_date_like(token) is True

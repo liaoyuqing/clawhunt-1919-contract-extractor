@@ -116,14 +116,15 @@ def extract(structure: Structure, limit: int = 3) -> Tuple[List[dict], List[dict
             break
         window_start = anchor.end()
         window = text[window_start:window_start + WINDOW]
-        for token_match in TOKEN_RE.finditer(window):
-            token = token_match.group(0).strip("-/.")
+        # 锚点词大小写不敏感（应付 contract no.），编号本身按需求只收大写，
+        # 故窗口统一大写化后再匹配，避免小写锚点配小写编号被静默漏抽。
+        window_upper = window.upper()
+        for token_match in TOKEN_RE.finditer(window_upper):
+            token = token_match.group(0).strip("-/")
             if len(token) < 6:
                 continue
             start = window_start + token_match.start()
             end = start + len(token)
-            if start < window_start or end > window_start + WINDOW:
-                continue
             if (start, end) in seen:
                 continue
             rejection = classify(token)

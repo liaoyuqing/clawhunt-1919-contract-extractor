@@ -1,18 +1,28 @@
-# 干净环境复跑记录（由命令现算，不是手写）
+﻿clean-room rerun (no local leftovers)
+--------
+commit: a777309
+files_extracted: 41
+python: 3.11.9
+pytest: 8.3.4
+venv: fresh python -m venv .venv inside the extracted tree
+install: pip install -r requirements.txt
+  Collecting pytest==8.3.4 (from -r requirements.txt (line 3))
+  Using cached pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+  Collecting colorama (from pytest==8.3.4->-r requirements.txt (line 3))
+  Collecting iniconfig (from pytest==8.3.4->-r requirements.txt (line 3))
+  Collecting packaging (from pytest==8.3.4->-r requirements.txt (line 3))
+  Collecting pluggy<2,>=1.5 (from pytest==8.3.4->-r requirements.txt (line 3))
+  Using cached pytest-8.3.4-py3-none-any.whl (343 kB)
+  Installing collected packages: pluggy, packaging, iniconfig, colorama, pytest
+  Successfully installed colorama-0.4.6 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-8.3.4
+standalone: PASS 24 checks, FAIL 0
+fixtures: cases=40 (fixtures/cases.json -> cases[])
 
-cwd: 新建空目录下的干净副本（git archive 展开，不含 __pycache__ / .pytest_cache / .venv）
-commit: baf72f5
-files: 34 个受版本管理的文件
-python: Python 3.11.9
-
-== 全新虚拟环境，只装 requirements.txt ==
-Successfully installed colorama-0.4.6 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-8.3.4
-
-== PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q ==
-........................................................................ [ 34%]
-........................................................................ [ 68%]
-.................................................................        [100%]
-209 passed in 0.35s
+pytest output:
+  ........................................................................ [ 33%]
+  ........................................................................ [ 66%]
+  ........................................................................ [100%]
+  216 passed in 1.00s
 
 exit_code: 0
-finished_at: 2026-11-29 12:46:51 +08:00
+verdict: PASS

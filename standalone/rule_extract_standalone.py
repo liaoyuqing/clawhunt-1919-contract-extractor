@@ -103,7 +103,8 @@ def find_contract_no(text: str):
     candidates, rejected, seen = [], [], set()
     for anchor in ANCHOR_RE.finditer(text):
         window = text[anchor.end():anchor.end() + WINDOW]
-        for m in TOKEN_RE.finditer(window):
+        # 锚点大小写不敏感，编号按规则只收大写：窗口先大写化再匹配
+        for m in TOKEN_RE.finditer(window.upper()):
             raw = m.group(0)
             token = raw.strip("-/")
             start = anchor.end() + m.start() + raw.index(token)   # 去掉首尾 -/ 后重新对齐坐标

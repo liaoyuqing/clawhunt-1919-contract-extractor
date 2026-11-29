@@ -7,7 +7,7 @@
 
 * 纯 Python 3.11 标准库实现，**运行期零第三方依赖**；
 * 不做模型推断，全部是可读、可审计、可回归的确定性规则；
-* 40 条虚构夹具、213 条 pytest 断言全部通过（原始输出见 `docs/checks/pytest.log`）；另有一份**单文件离线版** `standalone/rule_extract_standalone.py`，不装 pytest 也能跑出 `PASS 24 checks, FAIL 0`。
+* 40 条虚构夹具、216 条 pytest 断言全部通过（原始输出见 `docs/checks/pytest.log`）；另有一份**单文件离线版** `standalone/rule_extract_standalone.py`，不装 pytest 也能跑出 `PASS 24 checks, FAIL 0`。
 
 数据全部虚构：文中的企业名、编号、电话均为编造，不含任何真实个人信息或客户名称。
 
@@ -36,7 +36,7 @@ python -m pytest -q
 ........................................................................ [ 34%]
 ........................................................................ [ 68%]
 .................................................................        [100%]
-213 passed in 5.31s
+216 passed in 9.20s
 ```
 
 Windows 下也可以直接 `pwsh scripts/verify.ps1`；类 Unix 环境 `bash scripts/verify.sh`。
@@ -114,8 +114,8 @@ result = rule_extract_basic(structure, limit=3)
 
 | 编号 | 规则 | 说明 |
 | --- | --- | --- |
-| R1 | 锚点词 | `合同编号`、`合同号`、`合同号码`、`协议书编号`、`协议编号`、`编号`、`Contract No.`、`Agreement No.`、`No.`；英文大小写不敏感 |
-| R2 | 窗口 | 锚点之后 **40 个字符**内取第一个形如 `[A-Z0-9][A-Z0-9\-/]{5,31}` 的串（长度 6–32，大写字母 / 数字 / `-` / `/`，与需求原文 `[A-Z0-9\-/]{6,32}` 一致；不含小写字母与点号） |
+| R1 | 锚点词 | `合同编号`、`合同号`、`合同号码`、`协议书编号`、`协议编号`、`编号`、`Contract No.`、`Agreement No.`、`No.`；英文大小写不敏感，窗口在匹配前统一大写化，故 `contract no.: ab-2026-77` 也能抽到 `AB-2026-77` |
+| R2 | 窗口 | 锚点之后 **40 个字符**内取第一个形如 `(?=[A-Z0-9\-/]{6,32})[A-Z0-9][A-Z0-9\-/]{5,31}` 的串（先行断言即需求原文 `[A-Z0-9\-/]{6,32}`，后段只额外要求首字符是字母或数字；不含小写字母与点号） |
 | R3 | 排除纯日期 | `2026-03-01`、`2026/3/1`、`2026.03.01`、`20260301` 一律不算编号（字符集已排除点号，点分写法在 R2 阶段就不进入候选） |
 | R4 | 排除纯数字长串 | 去掉 `-` `/` 后全为数字且长度 ≥ 6：手机号、座机、400/800 热线、流水号 |
 | R5 | 排除记录 | 被排除的串不会静默丢弃，写进 `meta.rejected_contract_no`（含 `token`、`reason`、`char_start`、`char_end`、`anchor`），供核对人复核「这里为什么没抽出来」 |
@@ -190,7 +190,7 @@ result = rule_extract_basic(structure, limit=3)
 
 | 文件 | 内容 | 怎么来的 |
 | --- | --- | --- |
-| `docs/checks/pytest.log` | `python -m pytest -v` 的完整原始输出，末行为 `213 passed`，footer 记 `exit_code: 0`、Python 与 pytest 版本、时间 | `python scripts/run_tests.py` 捕获子进程输出写入 |
+| `docs/checks/pytest.log` | `python -m pytest -v` 的完整原始输出，末行为 `216 passed`，footer 记 `exit_code: 0`、Python 与 pytest 版本、时间 | `python scripts/run_tests.py` 捕获子进程输出写入 |
 | `docs/checks/ac-evidence.log` | **199 行**（1 行表头 + 198 条断言），字段固定为 `AC｜检查项｜期望值｜实测值｜证据文件` | `python scripts/make_evidence.py` 真跑 40 条夹具后现算 |
 | `docs/checks/ac-evidence.json` | 同上内容的结构化版本（`ac` / `item` / `expect` / `actual` / `evidence` / `pass`） | 同上 |
 | `docs/checks/fixtures-index.log` | 40 条夹具的编号、说明、四个字段期望值与推算标记一览 | `python scripts/fixtures_index.py` |
@@ -235,9 +235,13 @@ AC4 不只靠「某条夹具碰巧没抽出来」。`tests/test_ac4_negative.py`
 
 ### 4.5 干净环境复跑
 
-在**新建的空目录 + 全新 venv**里，只把仓库里受版本管理的文件拷进去（不含任何本机缓存、`__pycache__`、`.pytest_cache`），
-只装 `requirements.txt` 里的 pytest，然后跑全量用例，结果与上表一致（213 passed，退出码 0）。
-复跑记录见 `docs/checks/clean-run.log`。
+复跑不靠本机残留：在**新建的空目录**里，用 `git archive HEAD` 导出**受版本管理的 41 个文件**（不含 `__pycache__` / `.pytest_cache` / 本机任何缓存），
+在其中 `python -m venv .venv` 建全新环境，只 `pip install -r requirements.txt`（仅 pytest==8.3.4 及其依赖），再跑全量用例和单文件离线版。
+
+实测（`docs/checks/clean-run.log`）：`files_extracted: 41`、`python: 3.11.9`、`pytest: 8.3.4`、
+`Successfully installed colorama-0.4.6 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-8.3.4`、
+`216 passed`、`standalone: PASS 24 checks, FAIL 0`、`exit_code: 0`、`verdict: PASS`。
+即：仓库里没有、也不需要本机任何未提交文件。
 
 ---
 
