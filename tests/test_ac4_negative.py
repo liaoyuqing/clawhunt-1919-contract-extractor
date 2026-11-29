@@ -87,7 +87,7 @@ def test_rejection_records_reason():
 
 def test_contract_number_anchor_window_is_limited():
     """锚点之后 40 字符以外出现的串不算这个锚点的编号。"""
-    filler = "本协议条款说明文字共计四十六个字符用于占位测试" * 2
+    filler = "本协议条款说明文字共计四十六个字符用于填充距离" * 2
     result = rule_extract_basic(_doc("合同编号：" + filler + " FAR-2026-99"))
     assert result["contract_no"] == []
 

@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import datetime
+import os
 import pathlib
 import platform
 import subprocess
@@ -16,6 +17,10 @@ OUT = ROOT / "docs" / "checks" / "pytest.log"
 
 def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ)
+    # 关掉全局插件自动加载：本仓库只依赖 requirements.txt 里的 pytest，
+    # 免得本机别处的 asyncio 插件往日志里塞无关告警。
+    env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", "-v"],
         cwd=str(ROOT),
@@ -23,13 +28,14 @@ def main() -> int:
         text=True,
         encoding="utf-8",
         errors="replace",
+        env=env,
     )
     body = proc.stdout + proc.stderr
     footer = "\n".join(
         [
             "",
             "--------",
-            "command: python -m pytest -v  (在仓库根目录执行)",
+            "command: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -v  (在仓库根目录执行)",
             "python: " + sys.version.split()[0],
             "pytest: " + __import__("pytest").__version__,
             "platform: " + platform.system() + " " + platform.release(),
